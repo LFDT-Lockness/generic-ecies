@@ -1,3 +1,14 @@
+## Unreleased
+
+- BREAKING: `stream_encrypt_in_place`, `block_encrypt_in_place`,
+  `stream_decrypt_in_place` and `block_decrypt_in_place` take associated data
+  (`SharedInfo2` in SEC 1). Pass `&[]` to keep the previous behaviour; ciphertexts
+  made without associated data are unchanged [#38]
+- Add `Suite::shared_info1`, fed into the KDF as the HKDF salt. Existing suites
+  return `None` [#38]
+
+[#38]: https://github.com/LFDT-Lockness/generic-ecies/pull/38
+
 ## v0.3.0
 
 - BREAKING: mark all errors as non-exhaustive. Future additional errors will not be a breaking change [#36]
